@@ -278,7 +278,7 @@ export async function GET(request: NextRequest) {
     .text(`${coordenador}.`)
 
   // ---- Assinatura, ancorada perto do rodapé da página ----
-  const alturaAssinatura = 100
+  const alturaAssinatura = 60
   let yAssinatura = limiteDaPagina() - alturaAssinatura
 
   if (doc.y > yAssinatura) {
@@ -314,7 +314,7 @@ export async function GET(request: NextRequest) {
   })
 
   // ---- Período e "emitido em", depois da assinatura ----
-  let yRodape = y + 90
+  let yRodape = y + 50
   doc.font('Helvetica-Bold').fontSize(9).fillColor(INK)
   if (dataDe || dataAte) {
     doc.text(
