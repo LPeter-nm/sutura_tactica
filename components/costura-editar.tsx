@@ -46,6 +46,7 @@ export function CosturaEditar({
           status_entrega: costura.status_entrega,
           status_pagamento: costura.status_pagamento ?? 'pendente',
           pago_por: costura.pago_por ?? '',
+          observacao: costura.observacao ?? '',
           // O formulário trata quantidade como texto (mesmo motivo
           // de quantidade_pagamento) — por isso o .toString() aqui.
           itens:

@@ -61,6 +61,8 @@ export async function criarCostura(valores: CosturaFormValues) {
         dadosCostura.status_pagamento
       ),
       pago_por: determinarPagoPor(quantidade, dadosCostura.pago_por),
+      // texto vazio vira null: o banco guarda "sem observação"
+      observacao: dadosCostura.observacao || null,
     })
     .select('id')
     .single()
@@ -112,6 +114,8 @@ export async function atualizarCostura(id: string, valores: CosturaFormValues) {
         dadosCostura.status_pagamento
       ),
       pago_por: determinarPagoPor(quantidade, dadosCostura.pago_por),
+      // texto vazio vira null: o banco guarda "sem observação"
+      observacao: dadosCostura.observacao || null,
     })
     .eq('id', id)
 

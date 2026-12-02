@@ -65,6 +65,14 @@ export function CosturaDetalhes({
         )}
       </dl>
 
+      {costura.observacao && (
+        <div>
+          <h2 className="mb-1 text-xs uppercase text-ink/50">Observação</h2>
+          {/* whitespace-pre-wrap mantém as quebras de linha digitadas */}
+          <p className="whitespace-pre-wrap text-sm text-ink">{costura.observacao}</p>
+        </div>
+      )}
+
       {historico.length > 0 && (
         <div>
           <h2 className="mb-2 text-sm font-semibold text-ink">

@@ -60,6 +60,11 @@ export const costuraSchema = z.object({
   status_pagamento: z.enum(STATUS_VALUES_PAGAMENTO).optional(),
   pago_por: z.string().trim().optional(),
 
+  // Observação livre e opcional. O limite de 500 caracteres vale aqui
+  // (validação) e também no banco (check constraint), pra nenhum texto
+  // gigante entrar mesmo sem passar pelo formulário.
+  observacao: z.string().trim().max(500, 'Use no máximo 500 caracteres').optional(),
+
   // A segunda etapa do formulário inteira — precisa de ao menos um
   // item, senão a costura não diz o que foi costurado.
   itens: z

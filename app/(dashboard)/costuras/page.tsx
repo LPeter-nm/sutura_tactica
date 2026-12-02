@@ -153,6 +153,43 @@ export default async function PaginaCosturas({
     return `/costuras?${params.toString()}`
   }
 
+  // Existe algum filtro ligado? Só então vale mostrar o botão
+  // "Limpar filtros" — sem filtro nenhum, não haveria o que limpar.
+  const temFiltroAtivo = Boolean(
+    busca ||
+      status ||
+      statusPagamento ||
+      dataDe ||
+      dataAte ||
+      filtroLider ||
+      filtroSupervisor ||
+      filtroCoordenador ||
+      filtroPolo ||
+      filtroBase ||
+      filtroProcesso
+  )
+
+  // Os campos do formulário de filtro são "não controlados"
+  // (defaultValue): depois que a pessoa mexe neles, o navegador guarda
+  // o valor sozinho e ignora um defaultValue novo. Esta "chave" muda
+  // sempre que os filtros da URL mudam, e o React recria o formulário
+  // do zero com os valores certos — é o que faz os campos realmente
+  // voltarem ao vazio quando se clica em "Limpar filtros". A busca por
+  // texto fica de fora de propósito: ela tem o próprio controle e,
+  // se entrasse aqui, o campo seria recriado no meio da digitação.
+  const chaveDoFormulario = [
+    status,
+    statusPagamento,
+    dataDe,
+    dataAte,
+    filtroLider,
+    filtroSupervisor,
+    filtroCoordenador,
+    filtroPolo,
+    filtroBase,
+    filtroProcesso,
+  ].join('|')
+
   const linkExportar = (() => {
     const params = new URLSearchParams()
     for (const [chave, valor] of Object.entries({
@@ -238,7 +275,11 @@ export default async function PaginaCosturas({
       {/* Filtro simples, por GET — sem nenhum JavaScript rodando no
           navegador. A própria URL guarda o filtro ativo, então dá
           pra compartilhar o link já filtrado com outra pessoa. */}
-      <form method="get" className="flex flex-wrap items-end gap-3">
+      <form
+        key={chaveDoFormulario}
+        method="get"
+        className="flex flex-wrap items-end gap-3"
+      >
         <CampoFiltro label="Busca">
           {/* O fallback só aparece numa fração de segundo, na
               primeiríssima renderização — na prática, invisível. */}
@@ -387,6 +428,15 @@ export default async function PaginaCosturas({
         >
           Filtrar
         </button>
+
+        {temFiltroAtivo && (
+          <Link
+            href="/costuras"
+            className="rounded-md px-3 py-2 text-sm text-primary hover:underline"
+          >
+            Limpar filtros
+          </Link>
+        )}
       </form>
 
       {/* Atalhos de período — cada um já é um link pronto, calculado

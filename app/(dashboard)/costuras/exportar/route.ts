@@ -125,6 +125,7 @@ export async function GET(request: NextRequest) {
     { header: 'Quantidade a Pagar', key: 'quantidadePagamento', width: 16 },
     { header: 'Status de Pagamento', key: 'statusPagamento', width: 18 },
     { header: 'Pago por', key: 'pagoPor', width: 18 },
+    { header: 'Observação', key: 'observacao', width: 36 },
   ]
 
   for (const c of costuras) {
@@ -147,6 +148,7 @@ export async function GET(request: NextRequest) {
         ? STATUS_PAGAMENTO[c.status_pagamento].label
         : '',
       pagoPor: c.pago_por ?? '',
+      observacao: c.observacao ?? '',
     })
   }
 

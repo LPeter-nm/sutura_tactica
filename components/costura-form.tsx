@@ -36,6 +36,7 @@ const CAMPOS_ETAPA_1 = [
   'status_pagamento',
   'pago_por',
   'status_entrega',
+  'observacao',
 ] as const
 
 type CosturaFormProps = {
@@ -370,6 +371,16 @@ export function CosturaForm({
           </select>
         </Campo>
 
+        <Campo label="Observação (opcional)" erro={errors.observacao?.message}>
+          <textarea
+            {...register('observacao')}
+            rows={3}
+            maxLength={500}
+            placeholder="Qualquer detalhe que não tenha campo próprio..."
+            className={estiloInput}
+          />
+        </Campo>
+
         <button
           type="button"
           onClick={aoClicarAvancar}
@@ -421,7 +432,7 @@ export function CosturaForm({
                 onClick={() => remove(indice)}
                 disabled={fields.length === 1}
                 aria-label="Remover item"
-                className="mb-2.25 shrink-0 rounded-md border border-border p-2 text-ink/50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                className="mb-[9px] shrink-0 rounded-md border border-border p-2 text-ink/50 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 size={16} />
               </button>

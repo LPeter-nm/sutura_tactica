@@ -9,6 +9,20 @@ export function BuscaAutomatica({ valorInicial }: { valorInicial?: string }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [valor, setValor] = useState(valorInicial ?? '')
+
+  // Quando a URL fica sem "busca" (por exemplo, depois de clicar em
+  // "Limpar filtros"), o texto que está dentro da caixa também precisa
+  // sumir: este campo guarda o próprio valor e não sabe, sozinho, que
+  // a página foi limpa. O ajuste é feito durante a renderização (o
+  // padrão recomendado pelo React) e SÓ quando a busca some da URL —
+  // se sincronizasse sempre, apagaria letras que a pessoa digitou
+  // enquanto a URL ainda estava se atualizando.
+  const buscaNaUrl = searchParams.get('busca') ?? ''
+  const [buscaAnteriorNaUrl, setBuscaAnteriorNaUrl] = useState(buscaNaUrl)
+  if (buscaNaUrl !== buscaAnteriorNaUrl) {
+    setBuscaAnteriorNaUrl(buscaNaUrl)
+    if (!buscaNaUrl) setValor('')
+  }
   const temporizador = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   // Limpa um temporizador pendente se o componente sair da tela no

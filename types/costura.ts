@@ -59,13 +59,12 @@ export const STATUS_PAGAMENTO: Record<
 // Um item de fardamento é uma LINHA À PARTE, ligada à costura — uma
 // costura pode ter vários (ex: "2 calças e 1 camisa"), por isso não
 // é mais um campo de texto solto na própria costura.
-export const TIPOS_FARDAMENTO = ['camisa', 'calca', 'luva'] as const
+export const TIPOS_FARDAMENTO = ['camisa', 'calca'] as const
 export type TipoFardamento = (typeof TIPOS_FARDAMENTO)[number]
 
 export const TIPO_FARDAMENTO_LABEL: Record<TipoFardamento, string> = {
   camisa: 'Camisa',
   calca: 'Calça',
-  luva: 'Luva',
 }
 
 export type ItemFardamento = {
@@ -96,6 +95,8 @@ export type Costura = {
   // null quando não há preço definido — o campo "não se aplica"
   status_pagamento: StatusPagamento | null
   pago_por: string | null
+  // Anotação livre (opcional) — qualquer detalhe que não tem campo próprio.
+  observacao: string | null
   created_at: string
   updated_at: string
 }
